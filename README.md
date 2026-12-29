@@ -76,6 +76,10 @@ rm -rf ~/.orca-leaderboard
 - **"Paused, to leave GitHub requests for your other tools":** wait until the time shown.
 - The plugin has been tried on macOS only.
 
+## Contributing
+
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to try your change in Orca and send it.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
