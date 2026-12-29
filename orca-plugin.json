@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "leaderboard",
+  "name": "Leaderboard for Orca",
+  "version": "0.1.1",
+  "description": "See who gets the most pull requests merged and 👍 votes in stablyai/orca, over 7 days and today, and where you stand. Unofficial. Only reads public GitHub data.",
+  "icon": "images/icon.png",
+  "cover": { "path": "images/cover.png", "alt": "The leaderboard page: the person in first place, the next places, and your own place" },
+  "screenshots": [
+    { "path": "images/everyone.png", "alt": "The full list of people, ranked by pull requests merged plus votes" },
+    { "path": "images/today.png", "alt": "The leaderboard for today only" }
+  ],
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.300" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "contributes": {
+    "panels": [{ "id": "board", "title": "Leaderboard", "icon": "bar-chart-3", "entry": "panel/index.html", "ui": "html" }],
+    "customEditors": [{ "id": "full", "title": "Leaderboard", "extensions": [".orcaboard"], "entry": "panel/full.html" }],
+    "settings": [
+      {
+        "key": "useGitHubLogin",
+        "title": "Use this computer's GitHub login",
+        "type": "boolean",
+        "default": true,
+        "description": "Needed to count votes. Runs the gh command to read public data; the plugin never sees or keeps your password or token. Off: only merged pull requests are ranked."
+      },
+      {
+        "key": "me",
+        "title": "Your GitHub name",
+        "type": "string",
+        "default": "",
+        "maxLength": 39,
+        "description": "Leave empty to use the GitHub login on this computer, or type any GitHub name to see its place."
+      }
+    ]
+  },
+  "capabilities": [{ "kind": "settings:own" }]
+}
